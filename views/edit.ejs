@@ -1,0 +1,10 @@
+<div class="navbar">Edit Employee</div>
+
+<div class="container">
+<form action="/update/<%= emp.id %>" method="POST">
+<input type="text" name="name" value="<%= emp.name %>" required>
+<input type="text" name="department" value="<%= emp.department %>" required>
+<input type="number" name="salary" value="<%= emp.salary %>" required>
+<button>Update Employee</button>
+</form>
+</div>

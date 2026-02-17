@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1771309195471,
+    "name": "Dushyant Sharma",
+    "department": "cs",
+    "salary": 10000
+  },
+  {
+    "id": 1771333477174,
+    "name": "praveen sharma ",
+    "department": "IT ",
+    "salary": 25000
+  },
+  {
+    "id": 1771333511876,
+    "name": "Saurabh Sharma",
+    "department": "management",
+    "salary": 45000
+  }
+]

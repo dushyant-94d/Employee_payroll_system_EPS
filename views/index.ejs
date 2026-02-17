@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  Employee Payroll System
+  <span class="toggle" onclick="toggleDark()"></span>
+</div>
+
+<div class="container">
+
+<%
+let total = 0;
+employees.forEach(e => total += e.salary);
+let totalTax = total * 0.12;
+let totalNet = total - totalTax;
+%>
+
+<div class="cards">
+
+  <div class="card">
+    <h3>Total Salary</h3>
+    <h1>₹ <%= total %></h1>
+  </div>
+
+  <div class="card">
+    <h3>Total Tax</h3>
+    <h1>₹ <%= totalTax.toFixed(2) %></h1>
+  </div>
+
+  <div class="card">
+    <h3>Net Payout</h3>
+    <h1>₹ <%= totalNet.toFixed(2) %></h1>
+  </div>
+
+</div>
+
+<input type="text" id="search" placeholder="Search Employee..." onkeyup="searchEmp()">
+
+<select id="deptFilter" onchange="filterDept()">
+<option value="">All Departments</option>
+<option value="IT">IT</option>
+<option value="HR">HR</option>
+<option value="Sales">Sales</option>
+</select>
+
+<a class="btn" href="/add">+ Add Employee</a>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Tax</th>
+<th>Net</th>
+<th>Action</th>
+</tr>
+
+<% employees.forEach(emp => {
+   let tax = emp.salary * 0.12;
+   let net = emp.salary - tax;
+%>
+
+<tr class="empRow">
+<td class="empName"><%= emp.name %></td>
+<td class="empDept"><%= emp.department %></td>
+<td>₹ <%= emp.salary %></td>
+<td>₹ <%= tax.toFixed(2) %></td>
+<td>₹ <%= net.toFixed(2) %></td>
+<td>
+<a class="btn" href="/edit/<%= emp.id %>">Edit</a>
+<a class="btn btn-danger" href="/delete/<%= emp.id %>">Delete</a>
+</td>
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+<script>
+
+function searchEmp() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let rows = document.querySelectorAll(".empRow");
+
+  rows.forEach(row => {
+    let name = row.querySelector(".empName").innerText.toLowerCase();
+    row.style.display = name.includes(input) ? "" : "none";
+  });
+}
+
+function filterDept() {
+  let dept = document.getElementById("deptFilter").value;
+  let rows = document.querySelectorAll(".empRow");
+
+  rows.forEach(row => {
+    let d = row.querySelector(".empDept").innerText;
+    row.style.display = (dept === "" || d === dept) ? "" : "none";
+  });
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
